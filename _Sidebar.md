@@ -7,4 +7,4 @@
 1. [Acta‐01‐03‐2024](https://github.com/Arquisoft/wiq_es6c/wiki/Acta%E2%80%9001%E2%80%9003%E2%80%902024)
 
 # Decisiones Arquitectónicas
-* [Decisión Arquitectónica X](https://github.com/Arquisoft/wiq_es6c/wiki/Decisi%C3%B3n-Arquitect%C3%B3nica-X)
+* [Decisión Arquitectónica 1](https://github.com/Arquisoft/wiq_es6c/wiki/Decisi%C3%B3n-Arquitect%C3%B3nica-1)
