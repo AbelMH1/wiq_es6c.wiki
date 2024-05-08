@@ -1,12 +1,16 @@
 # Generación de preguntas
 Fecha en que se tomó la decisión: 01/03/2024
 ## Decisión tomada
-Se usarán dos bases de datos en toda la aplicación, estando cada uno en un contenedor. La primera, abierta en el puerto 27017, será utilizada para todos los microservicios salvo para los de generación de preguntas. La segunda, abierta en el puerto 27018, se utilizará explícitamente para el Question Service (Question Generator y Wikidata Extractor).
+No se realizarán las consultas a Wikidata cada vez que se solicite la generación de una pregunta, sino que las consultas estarán programadas en el tiempo y los datos extraidos se almacenarán en la base de datos de los servicios _Wikidata Extractor_ y _Question Generator_. Las preguntas sí serán generadas en el momento que se necesiten, sin embargo, lo harán a partir de los datos que haya almacenados en dicho momento en la base de datos mencionada.
 ## Justificación
-En un principio se tenía pensado utilizar una base de datos por microservicio, estando esta dentro del mismo contenedor que el microservicio. Al observar la estructura del proyecto base nos dimos cuenta de que los microservicios User Service y Auth Service usaban la misma base de datos alojada en un contenedor distinto a ambas, lo que chocaba directamente con nuestra idea inicial. El hecho expuesto anteriormente junto con la ignorancia de no saber como hacer que las bases de datos se generen dentro del mismo contenedor en vez de en uno aparte, y junto con la opinión de un Juicio de Expertos (consultamos a nuestro profesor de prácticas), nos hizo tomar la decisión de dejar de lado la primera idea de tener una base de datos por microservicio y crear dos en dos contenedores para toda la aplicación.
+Nos hemos dado cuenta que las consultas a Wikidata son lentas y tediosas, no podemos estar esperando a que finalice una consulta cada vez que queramos mostrar una nueva pregunta al usuario. Adicionalmente, esta dependencia provoca que si un día por alguna razón Wikidata está caída, toda nuestra aplicación quedaría también inoperativa. Es por esto que vemos necesaria la extracción de datos a una base de datos propia para:
+1. Disminuir la latencia de las consultas de datos.
+1. Eliminar el riesgo de mala disponibilidad en dependencias externas para asumir nosotros el control de dicha disponibilidad.
+
+También se valoró que de las consultas a Wikidata se creasen preguntas y fuesen esas preguntas con sus respuestas lo que se guardase en base de datos. Esta opción fue rápidamente descartada al entender que, el tener estas preguntas ya generadas en la base de datos, podía causar poca variedad en las preguntas retornadas al usuario (por muy corto que fuera el intervalo en el cual dichas preguntas se actualizasen o fuesen sustituidas por otras en la base de datos). Al guardar únicamente los datos ordenados por colecciones en función de las preguntas que se pudieran generar con ellos conseguimos que la generación de preguntas sea mucho más aleatoria y minimizamos enormemente las posibilidades de que el usuario obtenga una pregunta repetida, no solo en la partida actual sino en todas las siguientes (aunque se repitiera la misma pregunta, las respuestas asociadas a la misma serían distintas por lo que no puede considerarse "la misma pregunta").
 ## Ventajas:
-* Al tener únicamente dos bases de datos es más sencillo gestionarlas y mantenerlas que si fueran más.
-* Es más sencilla la creación de bases de datos en contenedores propios que intentar añadirlas en el mismo contenedor que otro servicio.
+* Independencia parcial de la disponibilidad de Wikidata.
+* Mayor velocidad en consultas a los datos.
+* Mayor variedad de preguntas y respuestas generadas.
 ## Inconvenientes:
-* Se rompe en parte la arquitectura orientada a microservicios al acceder varios de ellos de la misma base de datos.
-* Single Point of Failure: Si se cae una base de datos varios microservicios dejarían de funcionar.
+* Necesidad de una base de datos en la aplicación para este propósito
