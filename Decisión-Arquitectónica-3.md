@@ -1,5 +1,5 @@
-# Generación de preguntas
-Fecha en que se tomó la decisión: 01/03/2024
+# Separación de Gateways 
+Fecha en que se tomó la decisión: 12/04/2024
 ## Decisión tomada
 Se usarán dos bases de datos en toda la aplicación, estando cada uno en un contenedor. La primera, abierta en el puerto 27017, será utilizada para todos los microservicios salvo para los de generación de preguntas. La segunda, abierta en el puerto 27018, se utilizará explícitamente para el Question Service (Question Generator y Wikidata Extractor).
 ## Justificación
