@@ -14,3 +14,5 @@
 
 # Decisiones Arquitectónicas
 * [Decisión Arquitectónica 1](https://github.com/Arquisoft/wiq_es6c/wiki/Decisi%C3%B3n-Arquitect%C3%B3nica-1)
+* [Decisión Arquitectónica 2](https://github.com/Arquisoft/wiq_es6c/wiki/Decisi%C3%B3n-Arquitect%C3%B3nica-2)
+* [Decisión Arquitectónica 3](https://github.com/Arquisoft/wiq_es6c/wiki/Decisi%C3%B3n-Arquitect%C3%B3nica-3)
